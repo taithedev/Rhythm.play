@@ -169,7 +169,7 @@ async function pause(){
  }else if(mode==='paused'&&ac&&!resuming){
   const context=ac;
   resuming=true;
-  try{await context.resume();if(context!==ac||mode!=='paused')return;mode='playing';overlay(null);schedule();}
+  try{await context.resume();if(context!==ac||mode!=='paused')return;mode='playing';overlay(null);canvas.focus({preventScroll:true});schedule();}
   catch(_){if(context===ac)notice('AUDIO UNAVAILABLE');}
   finally{resuming=false;}
  }
