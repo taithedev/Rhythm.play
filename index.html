@@ -73,16 +73,16 @@
         <div class="game-center">
           <div class="game-topline"><span><i class="status-dot mini"></i> LIVE PLAYFIELD</span><span id="remainingValue">0 TARGETS / 0 HIT</span></div>
           <div class="game-frame" id="gameFrame">
-            <canvas id="gameCanvas" width="920" height="560" aria-label="Animated arcade field. Move your mouse pointer or finger over the colored moving dots to collect them."></canvas>
+            <canvas id="gameCanvas" tabindex="0" aria-describedby="controlHint" width="920" height="560" aria-label="Animated arcade field. Move over colored dots to collect them."></canvas>
             <div class="game-hud"><span id="hudText">MOVE TO COLLECT</span><span id="hudBeat">150 BPM</span></div>
             <div id="hitNotice" class="hit-notice" aria-live="off"></div>
             <div id="startOverlay" class="screen-overlay">
               <div class="overlay-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
               <div class="eyebrow">NO CLICKING REQUIRED</div>
               <h2>CHASE <em>THE SIGNAL.</em></h2>
-              <p>Glowing dots move across the screen. Run your cursor through them to collect points. On mobile, slide your finger across the field.</p>
+              <p>Glowing dots move across the screen. Run your cursor through them to collect points. On mobile, slide your finger across the field. On a keyboard, use the arrow keys.</p>
               <button id="startBtn" class="main-button" type="button">START PHONK CHASE <span>↗</span></button>
-              <div class="overlay-hint">MOVE YOUR MOUSE OR DRAG YOUR FINGER</div>
+              <div class="overlay-hint" id="controlHint">MOUSE, TOUCH, OR ARROW KEYS</div>
             </div>
             <div id="pauseOverlay" class="screen-overlay hidden">
               <div class="eyebrow">SESSION PAUSED</div>
@@ -104,7 +104,7 @@
             </div>
           </div>
           <div class="game-controls">
-            <div><span class="control-dot"></span><strong>POINTER TRACKING</strong><span class="muted-control">MOUSE / TOUCH</span></div>
+            <div><span class="control-dot"></span><strong>POINTER TRACKING</strong><span class="muted-control">MOUSE / TOUCH / ARROWS</span></div>
             <div><span class="muted-control">SPACE TO PAUSE</span><button class="thin-button" id="pauseBtn" type="button" disabled>Ⅱ &nbsp; PAUSE</button></div>
           </div>
         </div>
@@ -122,7 +122,7 @@
   <dialog id="helpDialog" class="rh-dialog" aria-labelledby="helpTitle">
     <div class="rh-dialog-shell">
       <div class="rh-dialog-head"><div><span class="rh-eyebrow">THE BASICS</span><h2 id="helpTitle">HOW TO PLAY</h2></div><button type="button" id="closeHelp" class="rh-close" aria-label="Close instructions">×</button></div>
-      <div class="instruction-list"><p><strong>01 / MOVE.</strong> Move your mouse over the game field, or touch and drag your finger on a phone or tablet. A visible white cursor ring follows you.</p><p><strong>02 / COLLECT.</strong> Intercept the moving colored dots. Each one you touch adds to your score and combo. No clicks or keyboard timing.</p><p><strong>03 / KEEP UP.</strong> Faster patterns appear as the original phonk beat progresses. Missed dots reset your combo. Every completed run earns coins for cosmetic note skins.</p><p><strong>04 / PAUSE.</strong> Press Space or the Pause button. Sound starts only after you choose Start, as required by browsers.</p></div>
+      <div class="instruction-list"><p><strong>01 / MOVE.</strong> Move your mouse over the game field, or touch and drag your finger on a phone or tablet. Or focus the game field and use the arrow keys. A visible white cursor ring follows you.</p><p><strong>02 / COLLECT.</strong> Intercept the moving colored dots. Each one you touch adds to your score and combo. No clicks or beat timing required.</p><p><strong>03 / KEEP UP.</strong> Faster patterns appear as the original phonk beat progresses. Missed dots reset your combo. Every completed run earns coins for cosmetic note skins.</p><p><strong>04 / PAUSE.</strong> Press Space or the Pause button. Sound starts only after you choose Start, as required by browsers.</p></div>
       <button id="gotIt" class="main-button" type="button">GOT IT</button>
     </div>
   </dialog>
