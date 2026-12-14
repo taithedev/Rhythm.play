@@ -144,10 +144,13 @@ function reset(){
  score=hits=misses=combo=bestCombo=0;t=0;nextStep=0;lastHud=-1;flash=0;pointer.active=false;
  $('hitNotice').classList.remove('show');hud(true);
 }
+let starting=false,resuming=false;
 async function start(){
+ if(starting)return;
  shutdown();reset();mode='idle';
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio){$('progressStatus').textContent='AUDIO NOT SUPPORTED';notice('WEB AUDIO REQUIRED');return;}
+ starting=true;
  try{
   ac=new Audio();noise=createNoise();
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-15;comp.knee.value=16;comp.ratio.value=3;comp.attack.value=.003;comp.release.value=.16;
@@ -155,14 +158,18 @@ async function start(){
   await ac.resume();origin=ac.currentTime+.08;mode='playing';overlay(null);
   schedule();scheduler=setInterval(schedule,65);window.dispatchEvent(new Event('rhythm:started'));
  }catch(e){shutdown();mode='idle';overlay('start');$('progressStatus').textContent='AUDIO INIT FAILED';notice('COULD NOT START AUDIO');}
+ finally{starting=false;}
 }
 async function pause(){
  if(mode==='playing'&&ac){
   mode='paused';overlay('pause');
   try{await ac.suspend();}catch(_){}
- }else if(mode==='paused'&&ac){
-  try{await ac.resume();mode='playing';overlay(null);schedule();}
-  catch(_){notice('AUDIO UNAVAILABLE');}
+ }else if(mode==='paused'&&ac&&!resuming){
+  const context=ac;
+  resuming=true;
+  try{await context.resume();if(context!==ac||mode!=='paused')return;mode='playing';overlay(null);schedule();}
+  catch(_){if(context===ac)notice('AUDIO UNAVAILABLE');}
+  finally{resuming=false;}
  }
 }
 function particles(x,y,color){
@@ -306,7 +313,7 @@ $('helpBtn').addEventListener('click',()=>{if(mode==='playing')void pause();help
 $('closeHelp').addEventListener('click',()=>help.close());$('gotIt').addEventListener('click',()=>help.close());
 $('fullscreenBtn').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await frame.requestFullscreen();}catch(_){notice('FULLSCREEN UNAVAILABLE');}});
 document.addEventListener('keydown',e=>{
- if(e.code==='Space'&&!e.repeat&&!help.open&&!$('arcadeDialog').open&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
+ if(e.code==='Space'&&!e.repeat&&!help.open&&!$('arcadeDialog').open&&!e.defaultPrevented&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!document.activeElement?.closest('button,input,textarea,select,a[href],[contenteditable]:not([contenteditable="false"]),[role="button"]')){
   if(mode==='playing'||mode==='paused'){e.preventDefault();void pause();}
  }
 });
